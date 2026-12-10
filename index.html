@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KANCHA, noticias y competencias deportivas.">
+  <meta name="theme-color" content="#202020">
+  <title>KANCHA</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="pantallas.js" defer></script>
+  <script src="datos.js" defer></script>
+  <script src="fotos-noticias.js" defer></script>
+  <script src="temporadas.js" defer></script>
+  <script src="escudos.js" defer></script>
+  <script src="kancha.js" defer></script>
+  <script src="subpaginas.js" defer></script>
+  <script src="experiencia.js" defer></script>
+</head>
+<body>
+  <main class="kancha" aria-label="KANCHA"><div id="pantalla"></div></main>
+  <noscript>Activa JavaScript en tu navegador para usar KANCHA.</noscript>
+  <template id="acceso">
+    <section class="login">
+      <div class="login-imagen" aria-hidden="true"></div>
+      <div class="login-contenido">
+        <p class="marca">K’ANCHA</p>
+        <h1>Inicia sesión</h1>
+        <p>Entra a la previa, los partidos y las noticias del deporte boliviano.</p>
+        <form id="login-form">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+          <button class="boton" type="submit">Entrar a KANCHA</button>
+          <button class="demo" type="button" data-demo>Entrar con cuenta de prueba</button>
+        </form>
+        <small>Vista previa. El acceso se guarda en este navegador.</small>
+      </div>
+    </section>
+  </template>
+  <template id="sobre-kancha">
+    <article class="panel lectura">
+      <h2>1. Lo que ve el usuario</h2>
+      <p>En Cochabamba, los marcadores, horarios y sedes se publican en medios deportivos, páginas de clubes y calendarios distintos. KANCHA reúne esa información para que el aficionado pueda decidir qué partido ir a ver, confirmar un resultado o seguir a un equipo del valle desde el celular o la computadora.</p>
+      <p>Desde Inicio puedes abrir una noticia, consultar la agenda semanal o elegir una disciplina. En Partidos puedes buscar por equipo y filtrar por fase, jornada o estado. La ficha de cada encuentro muestra su fecha, sede, marcador u hora y la fuente disponible.</p>
+      <p>El recorrido responde a dos necesidades concretas: informarse antes de salir a un partido y ubicar el resultado después. Para medir esa demanda en un piloto, se pueden contar las aperturas de fichas y preguntar a los usuarios cuánto tardaron en encontrar una sede o un horario.</p>
+      <a class="boton" href="#inicio">Ver Inicio y la agenda</a>
+    </article>
+    <article class="panel lectura">
+      <h2>2. Cómo explicamos una noticia</h2>
+      <p>El titular cuenta el hecho principal. El texto abre con quién hizo qué, dónde y con qué resultado. Luego explica por qué importa. La foto lleva su procedencia y la ficha vinculada reúne el marcador, la fecha y la sede.</p>
+      <p><strong>Ejemplo de Wilstermann.</strong> Ganó 2–1 ante Tiquipaya en el Félix Capriles. Ese resultado le dio el título de la Primera A de Cochabamba y la clasificación a la Copa Simón Bolívar 2027. La nota enlaza a Los Tiempos y a la ficha del partido.</p>
+      <a class="boton" href="#noticia/wilstermann-campeon-afc">Abrir la noticia de ejemplo</a>
+    </article>
+    <article class="panel lectura">
+      <h2>3. Cómo se administra por dentro</h2>
+      <ol class="pasos-editoriales">
+        <li><strong>Verificar.</strong> Contrastar equipos, resultado, fecha y sede. Confirmar que el texto distinga el torneo departamental del nacional.</li>
+        <li><strong>Redactar.</strong> Registrar el título, la disciplina, el resumen, la fecha y el enlace de origen. Vincular la nota con su partido y los clubes.</li>
+        <li><strong>Preparar la imagen.</strong> Confirmar que corresponda al hecho, registrar su fuente y comprobar el encuadre. Si solo hay escudos verificados, mostrar una ficha gráfica del partido.</li>
+        <li><strong>Revisar y publicar.</strong> Probar el titular, los enlaces y la ficha en móvil y escritorio. Si cambia un horario o marcador, actualizar el dato y volver a revisar la agenda.</li>
+      </ol>
+      <p>En esta versión, el equipo edita el catálogo y revisa los cambios en la vista previa. Un panel administrativo con acceso por roles sería una ampliación.</p>
+    </article>
+    <article class="panel lectura" id="pagos">
+      <h2>4. Dónde mostrar el método de pago</h2>
+      <p><strong>Propuesta para patrocinadores.</strong> Si KANCHA ofrece espacios a clubes o comercios, el recorrido empezaría en «Patrocina en KANCHA». Antes de confirmar, la pantalla mostraría el espacio, su duración, el monto total en bolivianos y el método disponible. El equipo revisaría el estado del pago y la activación del anuncio en su flujo de administración.</p>
+      <p>El método y el precio quedan por definir. Esta versión es una demostración sin cobros.</p>
+    </article>
+    <article class="panel lectura">
+      <h2>5. Dirección de la página</h2>
+      <p>La vista previa usa <code>http://127.0.0.1:8766/</code> en la computadora donde se ejecuta. Para la presentación también se puede abrir el proyecto desde Visual Studio Code. La dirección pública queda pendiente de publicación.</p>
+    </article>
+  </template>
+  <template id="texto-terminos">
+    <h2>Sobre esta demostración</h2>
+    <p>KANCHA reúne noticias, calendarios y resultados de diferentes disciplinas deportivas. Cada ficha enlaza a su fuente y los datos se actualizan al revisar el catálogo.</p>
+    <h2>Datos guardados en el navegador</h2>
+    <p>La sesión de prueba dura lo que dure la pestaña. Las preferencias, los votos y los comentarios se guardan en el navegador donde se ingresan.</p>
+  </template>
+  <dialog id="busqueda">
+    <form method="dialog"><button aria-label="Cerrar búsqueda">Cerrar</button></form>
+    <label for="consulta">Buscar en KANCHA</label>
+    <input id="consulta" type="search" autocomplete="off" placeholder="Equipo, partido o competición">
+    <p id="estado-busqueda" class="solo-lectura" aria-live="polite"></p>
+    <ul id="resultados" aria-label="Resultados de búsqueda"></ul>
+  </dialog>
+</body>
+</html>
